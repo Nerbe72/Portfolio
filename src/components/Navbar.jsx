@@ -1,18 +1,29 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import ThemeSwitcher from './ThemeSwitcher'
 import './Navbar.css'
 
 const navLinks = [
   { label: '소개', href: '#about' },
-  { label: '기술', href: '#skills' },
+  { label: '실무 경험', href: '#experience' },
   { label: '프로젝트', href: '#projects' },
+  { label: '기술 스택', href: '#skills' },
   { label: '연락처', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const escape = event => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false)
+        document.querySelector('.hamburger')?.focus()
+      }
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [menuOpen])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -29,14 +40,8 @@ export default function Navbar() {
     >
       <div className="container navbar-inner">
         <a href="#hero" className="navbar-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}>
-            <rect x="2" y="6" width="20" height="12" rx="2" />
-            <path d="M6 12h4" />
-            <path d="M8 10v4" />
-            <circle cx="15" cy="13" r="1" fill="currentColor" />
-            <circle cx="18" cy="11" r="1" fill="currentColor" />
-          </svg>
-          Game Programmer
+          <span className="navbar-brand-serif">HOJIN</span>
+          <span className="navbar-brand-sub">/ GAME CLIENT &amp; SCENT</span>
         </a>
 
         {/* 데스크톱 메뉴 */}
@@ -46,18 +51,17 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <ThemeSwitcher />
         </nav>
 
+        <button type="button" className="atelier-link" onClick={() => window.dispatchEvent(new Event('atelier'))} aria-label="조향실 열기"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M8 2h8v3H8zM10 5v3L4 12v8l2 2h12l2-2v-8l-6-4V5M4 15h16M12 10v9"/></svg>조향실</button>
         {/* 모바일 액션 (데스크톱에선 숨김) */}
         <div className="mobile-nav-actions">
-          <div className="mobile-only-switcher" style={{ display: 'none' }}>
-            <ThemeSwitcher />
-          </div>
           <button
             className={`hamburger${menuOpen ? ' open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="메뉴 열기"
+            aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'mobile-menu' : undefined}
           >
             <span /><span /><span />
           </button>
@@ -68,7 +72,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
-            className="mobile-menu"
+            id="mobile-menu" className="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -84,9 +88,6 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <div style={{ padding: '1rem 2rem', borderTop: '1px solid var(--border-strong)' }}>
-              <ThemeSwitcher />
-            </div>
           </motion.nav>
         )}
       </AnimatePresence>

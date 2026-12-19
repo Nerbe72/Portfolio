@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import Overlay from './Overlay'
 import { motion } from 'framer-motion'
 import './YoutubeModal.css'
 
@@ -9,35 +9,20 @@ function getEmbedUrl(url) {
     const u = new URL(url)
     if (u.hostname === 'youtu.be') {
       id = u.pathname.slice(1)
-    } else {
+    } else if (u.hostname === 'www.youtube.com' || u.hostname === 'youtube.com') {
       id = u.searchParams.get('v') || ''
     }
-  } catch {}
-  return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : null
+  } catch { return null }
+  return /^[A-Za-z0-9_-]{6,20}$/.test(id)
+    ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`
+    : null
 }
 
 export default function YoutubeModal({ url, title, onClose }) {
   const embedUrl = getEmbedUrl(url)
 
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose])
-
   return (
-    <motion.div
-      className="modal-backdrop"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      onClick={onClose}
-    >
+    <Overlay className="modal-backdrop" label={title} onClose={onClose}>
       <motion.div
         className="yt-modal-box"
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -74,6 +59,6 @@ export default function YoutubeModal({ url, title, onClose }) {
           )}
         </div>
       </motion.div>
-    </motion.div>
+    </Overlay>
   )
 }

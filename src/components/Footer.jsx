@@ -1,83 +1,43 @@
-import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import AlanWakeMinigame from './AlanWakeMinigame'
+import ScentMixer from './ScentMixer'
+import {
+  isDefaultScent,
+  getBlendTitle,
+} from '../utils/scentTheme'
 import './Footer.css'
 
-export default function Footer() {
+export default function Footer({scentValues,onChange,previous,onSelect}) {
   const [ref, inView] = useInView(0.3)
-  const [isEmberRestored, setIsEmberRestored] = useState(false)
-  const [isAlanWakeActive, setIsAlanWakeActive] = useState(false)
-  const [isTimeTraveling, setIsTimeTraveling] = useState(false)
-
-  useEffect(() => {
-    if (isEmberRestored) {
-      const timer = setTimeout(() => {
-        setIsEmberRestored(false)
-      }, 4000)
-      return () => clearTimeout(timer)
+  const [mixerOpen, setMixerOpen] = useState(false)
+  const lastTrigger=useRef(null)
+  useEffect(()=>{
+    function open(){
+      lastTrigger.current=document.activeElement
+      setMixerOpen(true)
     }
-  }, [isEmberRestored])
+    window.addEventListener('atelier',open)
+    return ()=>window.removeEventListener('atelier',open)
+  },[])
+  useEffect(() => {
+    if (!mixerOpen) return
+    const trigger = lastTrigger.current || document.querySelector('.scent-trigger-btn')
+    const escape = event => {
+      if (event.key === 'Escape') setMixerOpen(false)
+    }
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('keydown', escape)
+      trigger?.focus({ preventScroll: true }); lastTrigger.current=null
+    }
+  }, [mixerOpen])
 
-  const handleBonfireClick = () => {
-    if (!isEmberRestored) setIsEmberRestored(true)
-  }
-
-  const handleAmeClick = () => {
-    if (isTimeTraveling) return
-    setIsTimeTraveling(true)
-    
-    document.body.classList.add('time-travel-glitch')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-
-    setTimeout(() => {
-      setIsTimeTraveling(false)
-      document.body.classList.remove('time-travel-glitch')
-    }, 2500)
-  }
+  const activeLabel = isDefaultScent(scentValues) ? 'Atelier' : getBlendTitle(scentValues)
 
   return (
     <footer id="contact" className="footer">
-      <AnimatePresence>
-        {isEmberRestored && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{
-              position: 'fixed',
-              top: 0, left: 0, right: 0, bottom: 0,
-              pointerEvents: 'none',
-              zIndex: 9999,
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              animation: 'ember-burn 4s ease-in-out forwards'
-            }}
-          >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0, filter: 'blur(10px)' }}
-              animate={{ scale: 1.05, opacity: 1, filter: 'blur(0px)' }}
-              exit={{ scale: 1.1, opacity: 0, filter: 'blur(10px)' }}
-              transition={{ duration: 3, ease: 'easeOut' }}
-              style={{
-                fontFamily: '"Times New Roman", serif',
-                fontSize: 'clamp(2rem, 8vw, 5rem)',
-                fontWeight: 'bold',
-                color: '#ffb347',
-                textShadow: '0 0 20px #ff4500, 0 0 40px #ff0000, 2px 2px 4px rgba(0,0,0,0.8)',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                textAlign: 'center'
-              }}
-            >
-              Ember Restored
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <div className="container footer-inner" ref={ref}>
         <motion.div
           className="footer-top"
@@ -119,153 +79,51 @@ export default function Footer() {
           </div>
         </motion.div>
 
-        {/* === [원본 코드 보관 (되돌릴 땐 아래 주석 해제)] ===
         <motion.div
           className="footer-bottom"
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.3, duration: 0.5 }}
         >
-          <span>© 2025 이호진. All rights reserved.</span>
-          <span className="footer-made">Built with Vite + React</span>
-        </motion.div>
-        ==================================================== */}
-
-        {/* 아멜리아 왓슨 이스터에그 추가 버전 */}
-        <motion.div
-          className="footer-bottom"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          <span>© 2025 이호진. All rights reserved.</span>
+          <span>© 2025–2026 이호진. All rights reserved.</span>
           <span className="footer-made">Built with Vite + React</span>
         </motion.div>
 
-        {/* 이스터에그 전용 컨테이너 (더 아래로) */}
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '2.5rem', marginTop: '1.8rem', paddingBottom: '1.5rem' }}>
-          
-          {/* 아멜리아 왓슨 모자 */}
-          <div className="ame-easter-egg" title="REEEEEE!" style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={handleAmeClick}>
-            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <g transform="rotate(45, 50, 50)">
-                {/* Handle (Dark Brown / Black) */}
-                <rect x="44" y="52" width="12" height="35" rx="2" fill="#2d2522" stroke="#1a1513" strokeWidth="1"/>
-                
-                {/* Gold Pommel at bottom of handle */}
-                <rect x="43" y="85" width="14" height="6" rx="2" fill="#d4af37" stroke="#b8860b" strokeWidth="1.5"/>
-                <rect x="44" y="86" width="12" height="2" fill="#ffe066" opacity="0.6"/>
-                
-                {/* Outer Rim (Gold) */}
-                <circle cx="50" cy="25" r="26" fill="#d4af37" stroke="#b8860b" strokeWidth="2"/>
-                <circle cx="50" cy="25" r="23" fill="#ffd700"/>
-                
-                {/* Lens (White with blue tint) */}
-                <circle cx="50" cy="25" r="21" fill="#f4fbfd" stroke="#b8860b" strokeWidth="1"/>
-                
-                {/* Lens Reflection (Diagonal cut across lens) */}
-                <path d="M 33 13 Q 50 30 50 46 A 21 21 0 0 0 70 18 Q 50 5 33 13 Z" fill="#e0f4f8" opacity="0.6"/>
-                <path d="M 35 15 A 17 17 0 0 1 65 15" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.9"/>
-                
-                {/* Mustache (Gold Collar directly connecting rim and handle) */}
-                <path d="M 32 47 C 36 44, 45 44, 50 49 C 55 44, 64 44, 68 47 C 64 54, 55 54, 50 51 C 45 54, 36 54, 32 47 Z" fill="#ffd700" stroke="#b8860b" strokeWidth="1.5" strokeLinejoin="round"/>
-                
-                {/* Highlight on Mustache */}
-                <path d="M 36 48 Q 45 46 48 50" fill="none" stroke="#ffffff" strokeWidth="1" strokeLinecap="round" opacity="0.6"/>
-                <path d="M 64 48 Q 55 46 52 50" fill="none" stroke="#ffffff" strokeWidth="1" strokeLinecap="round" opacity="0.6"/>
-              </g>
+        {/* 미니멀 향수병 아이콘 버튼 — 현재 적용된 배합 이름 표시 및 조향실 토글 */}
+        <div className="scent-trigger-wrap">
+          <button
+            type="button"
+            className={`scent-trigger-btn${mixerOpen || !isDefaultScent(scentValues) ? ' active' : ''}`}
+            onClick={() => setMixerOpen((v) => !v)}
+            aria-label={mixerOpen ? "조향실 닫기" : "배경 조향실 열기"}
+            aria-expanded={mixerOpen}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="3" rx="0.8" />
+              <path d="M10.5 5v2.5h3V5" />
+              <rect x="5" y="7.5" width="14" height="14.5" rx="3" />
+              <line x1="8.5" y1="12.5" x2="15.5" y2="12.5" />
+              <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" />
             </svg>
-          </div>
-
-          {/* 다크소울 화톳불 */}
-          <div className="bonfire-easter-egg" title="Farewell, Ashen One." style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={handleBonfireClick}>
-            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              {/* Ash and Bones at base */}
-              <path d="M 15 80 Q 50 70 85 80 Q 50 95 15 80 Z" fill="#2a2a2a" />
-              <path d="M 20 78 Q 50 68 80 78 Q 50 88 20 78 Z" fill="#3a3a3a" />
-              {/* Skulls and bones embedded in ash */}
-              <circle cx="35" cy="75" r="4" fill="#888"/>
-              <circle cx="42" cy="78" r="3" fill="#777"/>
-              <circle cx="65" cy="74" r="5" fill="#888"/>
-              <circle cx="58" cy="79" r="4" fill="#666"/>
-              <path d="M 63 72 Q 65 69 67 72" stroke="#ccc" strokeWidth="1.5" fill="none"/>
-              <path d="M 33 73 Q 35 71 37 73" stroke="#ccc" strokeWidth="1.5" fill="none"/>
-              
-              {/* Back Flames */}
-              <path d="M 30 80 C 20 55 40 35 50 15 C 60 35 80 55 70 80 Z" fill="#e65100" opacity="0.8"/>
-              <path d="M 35 82 C 30 65 45 45 50 30 C 55 45 70 65 65 82 Z" fill="#ff9800" opacity="0.9"/>
-              
-              {/* Coiled Sword */}
-              <path d="M 35 30 L 65 30 L 63 34 L 37 34 Z" fill="#2a2a2a"/> {/* Guard */}
-              <path d="M 46 10 L 54 10 L 52 30 L 48 30 Z" fill="#1a1a1a"/> {/* Handle */}
-              <circle cx="50" cy="8" r="4" fill="#2a2a2a"/> {/* Pommel */}
-              
-              {/* Sword Blade (Coiled Base) */}
-              <path d="M 46 34 L 54 34 L 52 50 L 48 50 Z" fill="#222"/>
-              <path d="M 47 50 L 53 50 L 51 65 L 49 65 Z" fill="#1a1a1a"/>
-              <path d="M 48 65 L 52 65 L 50 80 Z" fill="#111"/>
-              
-              {/* Coils overlapping */}
-              <path d="M 44 38 Q 50 43 56 36" fill="none" stroke="#4a4a4a" strokeWidth="3" strokeLinecap="round"/>
-              <path d="M 45 48 Q 50 53 55 46" fill="none" stroke="#4a4a4a" strokeWidth="3" strokeLinecap="round"/>
-              <path d="M 46 58 Q 50 63 54 56" fill="none" stroke="#4a4a4a" strokeWidth="3" strokeLinecap="round"/>
-              <path d="M 47 68 Q 50 72 53 67" fill="none" stroke="#4a4a4a" strokeWidth="2" strokeLinecap="round"/>
-
-              {/* Front Flames (Inner bright core) */}
-              <path d="M 40 82 C 40 65 45 55 50 40 C 55 55 60 65 60 82 Z" fill="#ffeb3b" opacity="0.95"/>
-              <path d="M 45 82 C 45 75 48 65 50 55 C 52 65 55 75 55 82 Z" fill="#ffffff" opacity="0.9"/>
-            </svg>
-          </div>
-
-          {/* 앨런 웨이크 손전등 */}
-          <div className="aw-easter-egg" title="It's not a lake, it's an ocean." style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }} onClick={() => setIsAlanWakeActive(true)}>
-            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(0, 10) rotate(-30, 50, 50)">
-                {/* Body */}
-                <rect x="40" y="40" width="20" height="40" fill="#4a4a4a" stroke="#2a2a2a" strokeWidth="2"/>
-                <rect x="42" y="45" width="16" height="30" fill="#666" />
-                
-                {/* Head */}
-                <path d="M 35 25 L 65 25 L 60 40 L 40 40 Z" fill="#3a3a3a" stroke="#1a1a1a" strokeWidth="2"/>
-                <path d="M 37 27 L 63 27 L 58 38 L 42 38 Z" fill="#555" />
-                
-                {/* Lens / Bulb */}
-                <rect x="35" y="20" width="30" height="5" rx="1" fill="#e0f7fa" stroke="#1a1a1a" strokeWidth="2"/>
-                <circle cx="50" cy="22" r="2" fill="#fff" />
-                
-                {/* Switch */}
-                <rect x="45" y="50" width="10" height="6" rx="2" fill="#ff3333" stroke="#2a2a2a" strokeWidth="1"/>
-                
-                {/* Bottom Cap */}
-                <rect x="38" y="80" width="24" height="6" rx="2" fill="#3a3a3a" stroke="#1a1a1a" strokeWidth="2"/>
-              </g>
-            </svg>
-          </div>
-          
+            <span>조향실 · {activeLabel}</span>
+          </button>
         </div>
       </div>
-      
-      {isAlanWakeActive && (
-        <AlanWakeMinigame onComplete={() => setIsAlanWakeActive(false)} />
-      )}
 
-      <AnimatePresence>
-        {isTimeTraveling && (
-          <motion.div
-            className="time-travel-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="time-travel-clock">
-              <div className="clock-hand minute-hand"></div>
-              <div className="clock-hand hour-hand"></div>
-            </div>
-            <div className="time-travel-text">REEEEEE!</div>
-          </motion.div>
+      <p className="afterword">게임이 끝난 뒤에도, 그 세계의 잔향이 남도록.</p>
+      <p className="footer-credit">Created by AI, Designed by 이호진</p>
+
+      {createPortal(<AnimatePresence>
+        {mixerOpen && (
+          <ScentMixer
+            values={scentValues}
+            onChange={onChange}
+            previous={previous}
+            onSelect={onSelect}
+            onClose={() => setMixerOpen(false)}
+          />
         )}
-      </AnimatePresence>
+      </AnimatePresence>,document.body)}
     </footer>
   )
 }

@@ -84,13 +84,14 @@ export default function ProjectModal({ project, onClose, onPdf, onYoutube }) {
                 <motion.img
                   key={imgIdx}
                   src={project.images[imgIdx]}
-                  alt={`${project.title} 스크린샷 ${imgIdx + 1}`}
+                  alt={`${project.title} ${project.imageCaption || '스크린샷'} ${imgIdx + 1}`}
                   className={`pm-gallery-img${project.containModalImg ? ' contain-img' : ''}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
                 />
               </div>
+              {project.imageCaption && <p className="pm-image-caption">{project.imageCaption}</p>}
               {project.images.length > 1 && (
                 <div className="pm-gallery-thumbs">
                   {project.images.map((img, i) => (

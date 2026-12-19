@@ -1,4 +1,30 @@
 .projects { border-top: 1px solid var(--border-strong); }
+.card-image-caption { position: absolute; bottom: .7rem; left: .7rem; padding: .2rem .5rem; border-radius: 3px; background: #10120fe6; color: #f1f3e9; font-size: .65rem; pointer-events: none; }
+.pm-image-caption { margin-top: .5rem; color: var(--text-secondary); font-size: .75rem; }
+
+.project-title-card {
+  aspect-ratio: 16 / 9;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #0003 3px 4px), #190e10;
+  color: #f2e7e8;
+  border-bottom: 1px solid #713038;
+}
+.title-card-label, .title-card-status {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .16em;
+  color: #d39a9e;
+}
+.title-card-name {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 3.6vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  font-weight: 700;
+}
 
 /* 3열 그리드 */
 .projects-grid {

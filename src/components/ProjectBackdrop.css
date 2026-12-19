@@ -1,0 +1,246 @@
+.pb-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pb-corner-art {
+  position: absolute;
+  right: 2.5vw;
+  bottom: 2.5vh;
+  width: min(300px, 38vw);
+  height: auto;
+  pointer-events: none;
+}
+
+/* ── Haru (ProjectF): Morning Window Light & Diary Paper ── */
+.pb-haru-sunbeam {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 65vw;
+  height: 75vh;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 248, 232, 0.55) 0%,
+    rgba(210, 185, 155, 0.16) 42%,
+    transparent 72%
+  );
+  transform: rotate(-12deg);
+  animation: pb-breathe 14s ease-in-out infinite alternate;
+}
+
+.pb-haru-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(53, 79, 68, 0.045) 35px,
+    rgba(53, 79, 68, 0.045) 36px
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.pb-haru-botanical {
+  color: rgba(53, 79, 68, 0.13);
+}
+
+/* ── Knight Ascendant 2: Rising Bonfire Embers ── */
+.pb-hearth-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  width: 90vw;
+  height: 45vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(212, 130, 62, 0.18), transparent 70%);
+  animation: pb-breathe 9s ease-in-out infinite alternate;
+}
+
+.pb-ember {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffd599 0%, #d4793c 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(212, 135, 68, 0.55);
+  opacity: 0;
+  animation: pb-ember-rise linear infinite;
+}
+
+@keyframes pb-ember-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(36px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ── Dice Knight: Quarter-View Isometric Lattice ── */
+.pb-iso-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(30deg, rgba(212, 166, 90, 0.16) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(212, 166, 90, 0.16) 1px, transparent 1px);
+  background-size: 68px 40px;
+  mask-image: radial-gradient(ellipse 85% 75% at 75% 25%, black, transparent 78%);
+}
+
+.pb-dice-art {
+  color: rgba(212, 166, 90, 0.12);
+}
+
+/* ── Non-Euclidean: Portal Rings & Blueprint ── */
+.pb-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(143, 184, 222, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 222, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.pb-portal-rings {
+  position: absolute;
+  top: 8vh;
+  right: -4vw;
+  width: min(520px, 56vw);
+  height: auto;
+  color: rgba(143, 184, 222, 0.14);
+  animation: pb-slow-spin 90s linear infinite;
+}
+
+@keyframes pb-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Procedural Gen: Cartographer's Graph Paper & Path ── */
+.pb-cartography-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(43, 74, 65, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 74, 65, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(43, 74, 65, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 74, 65, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+
+.pb-pcg-path {
+  color: rgba(43, 74, 65, 0.14);
+}
+
+/* ── CrystalMatch: Faceted Quartz Lattice ── */
+.pb-crystal-facets {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(197, 168, 235, 0.065) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(226, 168, 184, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 80% 20%, black, transparent 75%);
+}
+
+.pb-crystal-gem {
+  color: rgba(197, 168, 235, 0.14);
+  animation: pb-breathe 12s ease-in-out infinite alternate;
+}
+
+/* ── HollowKnight: Pale Soul Spores & Cavern Mist ── */
+.pb-cavern-mist {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 45% at 75% 15%, rgba(200, 215, 235, 0.09), transparent 65%);
+  animation: pb-breathe 11s ease-in-out infinite alternate;
+}
+
+.pb-spore {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(236, 242, 250, 0.85) 0%, rgba(160, 184, 214, 0.25) 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(200, 215, 235, 0.35);
+  animation: pb-spore-float ease-in-out infinite alternate;
+}
+
+@keyframes pb-spore-float {
+  0% {
+    transform: translate(0px, 0px) scale(0.85);
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(18px, -28px) scale(1.1);
+    opacity: 0.28;
+  }
+}
+
+/* ── Rhythm Thief R: Parisian Musical Staves ── */
+.pb-paris-staves {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 120px,
+    rgba(124, 38, 52, 0.06) 120px,
+    rgba(124, 38, 52, 0.06) 121px,
+    transparent 121px,
+    transparent 129px,
+    rgba(124, 38, 52, 0.06) 129px,
+    rgba(124, 38, 52, 0.06) 130px,
+    transparent 130px,
+    transparent 138px,
+    rgba(124, 38, 52, 0.06) 138px,
+    rgba(124, 38, 52, 0.06) 139px,
+    transparent 139px,
+    transparent 147px,
+    rgba(124, 38, 52, 0.06) 147px,
+    rgba(124, 38, 52, 0.06) 148px,
+    transparent 148px,
+    transparent 156px,
+    rgba(124, 38, 52, 0.06) 156px,
+    rgba(124, 38, 52, 0.06) 157px,
+    transparent 157px,
+    transparent 280px
+  );
+  mask-image: linear-gradient(to right, transparent 5%, black 35%, black 85%, transparent 100%);
+}
+
+.pb-paris-emblem {
+  color: rgba(124, 38, 52, 0.12);
+}
+
+@keyframes pb-breathe {
+  from { opacity: 0.72; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-ember,
+  .pb-spore,
+  .pb-portal-rings,
+  .pb-haru-sunbeam,
+  .pb-hearth-glow,
+  .pb-cavern-mist,
+  .pb-crystal-gem {
+    animation: none;
+  }
+}

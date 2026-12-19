@@ -7,7 +7,7 @@ export default function AlanWakeMinigame({ onComplete }) {
   const [isFocusing, setIsFocusing] = useState(false);
   const [shadows, setShadows] = useState([]);
   const [flashbang, setFlashbang] = useState(false);
-  
+
   const hpRef = useRef({});
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function AlanWakeMinigame({ onComplete }) {
       };
     });
     setShadows(newShadows);
-    
+
     // Prevent scrolling during minigame
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -53,7 +53,6 @@ export default function AlanWakeMinigame({ onComplete }) {
 
   useEffect(() => {
     if (!isFocusing) {
-      setShadows(prev => prev.map(s => ({ ...s, isBurning: false })));
       return;
     }
 
@@ -65,12 +64,9 @@ export default function AlanWakeMinigame({ onComplete }) {
       lastTime = time;
 
       setShadows(prevShadows => {
-        let activeCount = 0;
-        let anyDestroyedThisFrame = false;
 
         const updatedShadows = prevShadows.map(shadow => {
           if (shadow.isDestroyed) return shadow;
-          activeCount++;
 
           const dx = mousePos.x - shadow.x;
           const dy = mousePos.y - shadow.y;
@@ -82,7 +78,6 @@ export default function AlanWakeMinigame({ onComplete }) {
             isBurning = true;
             hpRef.current[shadow.id] -= 50 * dt;
             if (hpRef.current[shadow.id] <= 0) {
-              anyDestroyedThisFrame = true;
               return { ...shadow, isDestroyed: true, isBurning: false };
             }
           }
@@ -116,11 +111,11 @@ export default function AlanWakeMinigame({ onComplete }) {
       }}
     >
       <div className="aw-darkness-overlay"></div>
-      
+
       {shadows.map(shadow => (
         <div 
           key={shadow.id}
-          className={`aw-shadow-entity ${shadow.isBurning ? 'burning' : ''} ${shadow.isDestroyed ? 'destroyed' : ''}`}
+          className={`aw-shadow-entity ${isFocusing && shadow.isBurning ? 'burning' : ''} ${shadow.isDestroyed ? 'destroyed' : ''}`}
           style={{ left: shadow.x, top: shadow.y }}
         >
           <div className="aw-shadow-eyes">

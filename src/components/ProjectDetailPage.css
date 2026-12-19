@@ -1,0 +1,741 @@
+/* ==========================================================================
+   Dedicated Project Showcase — 7 Bespoke Thematic Worlds
+   ========================================================================== */
+
+/* 1. Knight Ascendant 2 — Ashen Obsidian & Bonfire Gold */
+.pd-theme-soulslike {
+  --pd-bg: #161413;
+  --pd-glow-a: rgba(212, 155, 84, 0.16);
+  --pd-glow-b: rgba(164, 74, 50, 0.14);
+  --pd-nav-bg: rgba(22, 20, 19, 0.84);
+  --pd-surface: #201c1a;
+  --pd-surface-soft: #2a2421;
+  --pd-ink: #f1ebe1;
+  --pd-ink-sub: rgba(235, 226, 212, 0.76);
+  --pd-ink-muted: rgba(235, 226, 212, 0.48);
+  --pd-accent: #d49b54;
+  --pd-accent-ink: #1a1512;
+  --pd-accent-soft: rgba(212, 155, 84, 0.16);
+  --pd-border: rgba(235, 226, 212, 0.12);
+  --pd-border-strong: rgba(212, 155, 84, 0.3);
+  --pd-banner-bg: linear-gradient(145deg, #27201b, #1d1815);
+  --pd-banner-ink: #f1ebe1;
+}
+
+/* 2. Dice Knight — Warm Tabletop Felt & Ivory Parchment */
+.pd-theme-tabletop {
+  --pd-bg: #1b2622;
+  --pd-glow-a: rgba(201, 154, 78, 0.16);
+  --pd-glow-b: rgba(200, 75, 59, 0.12);
+  --pd-nav-bg: rgba(27, 38, 34, 0.86);
+  --pd-surface: #23312c;
+  --pd-surface-soft: #2c3d37;
+  --pd-ink: #f4eee3;
+  --pd-ink-sub: rgba(244, 238, 227, 0.78);
+  --pd-ink-muted: rgba(244, 238, 227, 0.5);
+  --pd-accent: #d4a65a;
+  --pd-accent-ink: #1b2420;
+  --pd-accent-soft: rgba(212, 166, 90, 0.17);
+  --pd-border: rgba(244, 238, 227, 0.13);
+  --pd-border-strong: rgba(212, 166, 90, 0.34);
+  --pd-banner-bg: linear-gradient(145deg, #293a34, #1e2b26);
+  --pd-banner-ink: #f4eee3;
+}
+
+/* 3. Non-Euclidean — Architectural Blueprint & Portal Indigo */
+.pd-theme-noneuc {
+  --pd-bg: #171c26;
+  --pd-glow-a: rgba(143, 184, 222, 0.16);
+  --pd-glow-b: rgba(216, 185, 138, 0.11);
+  --pd-nav-bg: rgba(23, 28, 38, 0.86);
+  --pd-surface: #202736;
+  --pd-surface-soft: #293245;
+  --pd-ink: #eef2f7;
+  --pd-ink-sub: rgba(230, 236, 245, 0.76);
+  --pd-ink-muted: rgba(230, 236, 245, 0.48);
+  --pd-accent: #8fb8de;
+  --pd-accent-ink: #151b26;
+  --pd-accent-soft: rgba(143, 184, 222, 0.16);
+  --pd-border: rgba(230, 236, 245, 0.12);
+  --pd-border-strong: rgba(143, 184, 222, 0.32);
+  --pd-banner-bg: linear-gradient(145deg, #242d40, #1b2230);
+  --pd-banner-ink: #eef2f7;
+}
+
+/* 4. Procedural Gen — Cartographer's Parchment & Emerald Ink (Muted Light) */
+.pd-theme-pcg {
+  --pd-bg: #ebe6dc;
+  --pd-glow-a: rgba(43, 74, 65, 0.1);
+  --pd-glow-b: rgba(181, 103, 59, 0.12);
+  --pd-nav-bg: rgba(235, 230, 220, 0.88);
+  --pd-surface: #f5f2eb;
+  --pd-surface-soft: #e3ddd1;
+  --pd-ink: #232a26;
+  --pd-ink-sub: #4f5a54;
+  --pd-ink-muted: #76807a;
+  --pd-accent: #2b4a41;
+  --pd-accent-ink: #f5f2eb;
+  --pd-accent-soft: rgba(43, 74, 65, 0.12);
+  --pd-border: rgba(35, 42, 38, 0.12);
+  --pd-border-strong: rgba(43, 74, 65, 0.28);
+  --pd-banner-bg: #2b4a41;
+  --pd-banner-ink: #f5f2eb;
+}
+
+/* 5. CrystalMatch — Faceted Quartz & Mist Amethyst */
+.pd-theme-crystal {
+  --pd-bg: #211e2a;
+  --pd-glow-a: rgba(184, 156, 224, 0.18);
+  --pd-glow-b: rgba(226, 168, 184, 0.14);
+  --pd-nav-bg: rgba(33, 30, 42, 0.86);
+  --pd-surface: #2b2737;
+  --pd-surface-soft: #353044;
+  --pd-ink: #f3eff7;
+  --pd-ink-sub: rgba(240, 234, 246, 0.78);
+  --pd-ink-muted: rgba(240, 234, 246, 0.5);
+  --pd-accent: #c5a8eb;
+  --pd-accent-ink: #1f1a29;
+  --pd-accent-soft: rgba(197, 168, 235, 0.17);
+  --pd-border: rgba(240, 234, 246, 0.13);
+  --pd-border-strong: rgba(197, 168, 235, 0.34);
+  --pd-banner-bg: linear-gradient(145deg, #322c42, #252032);
+  --pd-banner-ink: #f3eff7;
+}
+
+/* 6. HollowKnight — Hallownest Deep Indigo & Pale Soul */
+.pd-theme-hollow {
+  --pd-bg: #181e29;
+  --pd-glow-a: rgba(154, 179, 212, 0.15);
+  --pd-glow-b: rgba(212, 180, 117, 0.1);
+  --pd-nav-bg: rgba(24, 30, 41, 0.86);
+  --pd-surface: #212938;
+  --pd-surface-soft: #2a3446;
+  --pd-ink: #edf2f8;
+  --pd-ink-sub: rgba(228, 235, 245, 0.76);
+  --pd-ink-muted: rgba(228, 235, 245, 0.48);
+  --pd-accent: #c8d7eb;
+  --pd-accent-ink: #161c27;
+  --pd-accent-soft: rgba(200, 215, 235, 0.15);
+  --pd-border: rgba(228, 235, 245, 0.12);
+  --pd-border-strong: rgba(200, 215, 235, 0.3);
+  --pd-banner-bg: linear-gradient(145deg, #252e40, #1b2230);
+  --pd-banner-ink: #edf2f8;
+}
+
+/* 7. Rhythm Thief R — Parisian Louvre Cream & Phantom Burgundy (Muted Light) */
+.pd-theme-paris {
+  --pd-bg: #f3ede4;
+  --pd-glow-a: rgba(124, 38, 52, 0.09);
+  --pd-glow-b: rgba(179, 139, 77, 0.16);
+  --pd-nav-bg: rgba(243, 237, 228, 0.88);
+  --pd-surface: #faf7f2;
+  --pd-surface-soft: #e9e1d5;
+  --pd-ink: #241d1e;
+  --pd-ink-sub: #574b4d;
+  --pd-ink-muted: #7f7274;
+  --pd-accent: #7c2634;
+  --pd-accent-ink: #faf7f2;
+  --pd-accent-soft: rgba(124, 38, 52, 0.11);
+  --pd-border: rgba(36, 29, 30, 0.12);
+  --pd-border-strong: rgba(124, 38, 52, 0.28);
+  --pd-banner-bg: #5e1d28;
+  --pd-banner-ink: #faf7f2;
+}
+
+/* ==========================================================================
+   Shared Layout & Component Styling
+   ========================================================================== */
+.pd-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 48% at 85% 0%, var(--pd-glow-a), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 10% 22%, var(--pd-glow-b), transparent 58%),
+    var(--pd-bg);
+  color: var(--pd-ink);
+}
+
+/* Content stays cleanly above fixed ProjectBackdrop */
+.pd-main,
+.pd-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Top Bar ────────────────────────────────────── */
+.pd-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--pd-nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pd-border);
+}
+
+.pd-nav-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.pd-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--pd-accent);
+  color: var(--pd-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pd-brand-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--pd-ink);
+  white-space: nowrap;
+}
+
+.pd-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pd-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pd-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pd-quick-links a {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--pd-ink-sub);
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pd-quick-links a:hover {
+  background: var(--pd-accent);
+  color: var(--pd-accent-ink);
+  border-color: var(--pd-accent);
+}
+
+.pd-close-btn {
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border-strong);
+  color: var(--pd-ink-sub);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pd-close-btn:hover {
+  background: var(--pd-accent);
+  color: var(--pd-accent-ink);
+  border-color: var(--pd-accent);
+}
+
+/* ── Hero ───────────────────────────────────────── */
+.pd-hero {
+  padding: 5.5rem 0 4rem;
+  border-bottom: 1px solid var(--pd-border);
+}
+
+.pd-hero-inner {
+  max-width: 860px;
+}
+
+.pd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.95rem;
+  border-radius: 999px;
+  background: var(--pd-accent-soft);
+  color: var(--pd-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.4rem;
+}
+
+.pd-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pd-accent);
+}
+
+.pd-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--pd-ink);
+  margin-bottom: 1.4rem;
+}
+
+.pd-lead {
+  font-size: clamp(0.96rem, 1.45vw, 1.08rem);
+  line-height: 1.92;
+  color: var(--pd-ink-sub);
+  margin-bottom: 2rem;
+}
+
+.pd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2.2rem;
+}
+
+.pd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border-strong);
+  color: var(--pd-ink);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pd-action-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--pd-accent);
+  color: var(--pd-accent);
+}
+
+.pd-action-btn.primary {
+  background: var(--pd-accent);
+  border-color: var(--pd-accent);
+  color: var(--pd-accent-ink);
+}
+
+.pd-action-btn.primary:hover {
+  opacity: 0.92;
+  color: var(--pd-accent-ink);
+}
+
+.pd-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pd-border);
+  font-size: 0.84rem;
+  color: var(--pd-ink-sub);
+}
+
+.pd-meta-strip strong {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--pd-accent);
+  margin-right: 0.45rem;
+  font-weight: 600;
+}
+
+/* ── Chapters ───────────────────────────────────── */
+.pd-chapters {
+  padding: 4.5rem 0;
+}
+
+.pd-chapters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.pd-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.pd-chapter.reverse .pd-chapter-text {
+  order: 2;
+}
+
+.pd-chapter.reverse .pd-figure {
+  order: 1;
+}
+
+.pd-chapter-num,
+.pd-section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--pd-accent);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.pd-chapter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--pd-ink);
+  margin-bottom: 1rem;
+}
+
+.pd-chapter-body {
+  font-size: 0.93rem;
+  line-height: 1.95;
+  color: var(--pd-ink-sub);
+}
+
+/* ── Figures ────────────────────────────────────── */
+.pd-figure {
+  margin: 0;
+  cursor: pointer;
+}
+
+.pd-img-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--pd-border-strong);
+  background: var(--pd-surface);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.pd-figure:hover .pd-img-frame {
+  transform: translateY(-4px);
+  border-color: var(--pd-accent);
+}
+
+.pd-img-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pd-zoom-hint {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.84);
+  color: #f5f5f5;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.pd-figure:hover .pd-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pd-caption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--pd-ink-muted);
+  text-align: center;
+}
+
+/* ── Additional Gallery ─────────────────────────── */
+.pd-gallery-section {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-gallery-grid {
+  display: grid;
+  gap: 1.8rem;
+  margin-top: 1rem;
+}
+
+.pd-gallery-grid.count-1 {
+  max-width: 720px;
+}
+
+.pd-gallery-grid.count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ── Troubleshooting Notes ──────────────────────── */
+.pd-notes-section {
+  padding: 4.5rem 0 4rem;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-notes-header {
+  margin-bottom: 2.4rem;
+}
+
+.pd-notes-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.9vw, 2.15rem);
+  font-weight: 600;
+  color: var(--pd-ink);
+}
+
+.pd-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pd-note-card {
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+  border-radius: 18px;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pd-note-card:hover {
+  border-color: var(--pd-accent);
+  transform: translateY(-2px);
+}
+
+.pd-note-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--pd-accent);
+  font-weight: 600;
+}
+
+.pd-note-title {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--pd-ink);
+}
+
+.pd-note-block {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--pd-ink-sub);
+}
+
+.pd-note-block.resolved {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-note-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--pd-surface-soft);
+  color: var(--pd-ink-sub);
+  margin-bottom: 0.45rem;
+}
+
+.pd-note-block.resolved .pd-note-label {
+  background: var(--pd-accent-soft);
+  color: var(--pd-accent);
+  font-weight: 600;
+}
+
+/* ── Bottom Technical Banner ────────────────────── */
+.pd-tech-section {
+  padding: 1rem 0 5rem;
+}
+
+.pd-tech-box {
+  background: var(--pd-banner-bg);
+  color: var(--pd-banner-ink);
+  border: 1px solid var(--pd-border-strong);
+  border-radius: 20px;
+  padding: 2.4rem;
+}
+
+.pd-tech-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  opacity: 0.72;
+  margin-bottom: 0.7rem;
+}
+
+.pd-tech-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+.pd-tech-desc {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  opacity: 0.86;
+  max-width: 780px;
+  margin-bottom: 1.5rem;
+}
+
+.pd-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pd-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+/* ── Footer ─────────────────────────────────────── */
+.pd-footer {
+  border-top: 1px solid var(--pd-border);
+  padding: 2rem 0;
+}
+
+.pd-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--pd-ink-muted);
+}
+
+.pd-footer-close {
+  background: transparent;
+  border: 1px solid var(--pd-border-strong);
+  color: var(--pd-ink-sub);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pd-footer-close:hover {
+  background: var(--pd-accent);
+  color: var(--pd-accent-ink);
+  border-color: var(--pd-accent);
+}
+
+/* ── Lightbox ───────────────────────────────────── */
+.pd-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 16, 18, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pd-lightbox-box {
+  position: relative;
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.pd-lightbox-close {
+  position: absolute;
+  top: -2.4rem;
+  right: 0;
+  background: #f5f5f5;
+  color: #181818;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.pd-lightbox-img {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.pd-lightbox-caption {
+  font-size: 0.84rem;
+  color: #ececec;
+  text-align: center;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .pd-chapter,
+  .pd-notes-grid,
+  .pd-gallery-grid.count-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .pd-chapter.reverse .pd-chapter-text,
+  .pd-chapter.reverse .pd-figure {
+    order: initial;
+  }
+
+  .pd-quick-links,
+  .pd-brand-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pd-hero {
+    padding: 4rem 0 3rem;
+  }
+  .pd-chapters-stack {
+    gap: 3.5rem;
+  }
+  .pd-note-card,
+  .pd-tech-box {
+    padding: 1.4rem;
+  }
+}

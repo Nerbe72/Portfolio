@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import './ThemeSwitcher.css';
 
 const THEMES = {
@@ -7,16 +7,6 @@ const THEMES = {
     file: null,
     color: '#0a0a0a',
   },
-  dohna: {
-    label: 'Neon',
-    file: import.meta.env.BASE_URL + 'themes/dohna.css',
-    color: '#FF007F',
-  },
-  natsu: {
-    label: 'Sky',
-    file: import.meta.env.BASE_URL + 'themes/natsu.css',
-    color: '#eaf4fc',
-  }
 };
 
 export default function ThemeSwitcher() {

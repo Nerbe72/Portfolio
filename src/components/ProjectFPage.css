@@ -1,0 +1,654 @@
+/* Haru (ProjectF) Dedicated World — Warm Cream Paper & Calm Forest Sage */
+.pf-page {
+  --haru-bg: #f3f1ea;
+  --haru-surface: #faf9f5;
+  --haru-surface-soft: #ebe8df;
+  --haru-sage: #354f44;
+  --haru-sage-deep: #263b32;
+  --haru-sage-soft: #e3e8e2;
+  --haru-sand: #d2b99b;
+  --haru-ink: #242b27;
+  --haru-ink-sub: #546059;
+  --haru-ink-muted: #7b867f;
+  --haru-border: rgba(53, 79, 68, 0.13);
+  --haru-border-strong: rgba(53, 79, 68, 0.24);
+
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 45% at 85% 0%, rgba(210, 185, 155, 0.24), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 10% 18%, rgba(53, 79, 68, 0.08), transparent 55%),
+    var(--haru-bg);
+  color: var(--haru-ink);
+}
+
+.pf-main,
+.pf-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Top Bar ────────────────────────────────────── */
+.pf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 241, 234, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--haru-border);
+}
+
+.pf-nav-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pf-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--haru-sand);
+  color: var(--haru-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-brand-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--haru-ink);
+}
+
+.pf-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--haru-ink-muted);
+  margin-left: 0.2rem;
+}
+
+.pf-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pf-quick-links a {
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--haru-ink-sub);
+  background: var(--haru-surface);
+  border: 1px solid var(--haru-border);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pf-quick-links a:hover {
+  background: var(--haru-sage);
+  color: #faf9f5;
+  border-color: var(--haru-sage);
+}
+
+.pf-close-btn {
+  background: var(--haru-surface);
+  border: 1px solid var(--haru-border-strong);
+  color: var(--haru-ink-sub);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pf-close-btn:hover {
+  background: var(--haru-sage);
+  color: #faf9f5;
+  border-color: var(--haru-sage);
+}
+
+/* ── Hero ───────────────────────────────────────── */
+.pf-hero {
+  padding: 5.5rem 0 4rem;
+}
+
+.pf-hero-inner {
+  max-width: 820px;
+}
+
+.pf-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: var(--haru-sage-soft);
+  color: var(--haru-sage-deep);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.5rem;
+}
+
+.pf-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--haru-sage);
+}
+
+.pf-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.2vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--haru-ink);
+  margin-bottom: 1.5rem;
+}
+
+.pf-lead {
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  line-height: 1.95;
+  color: var(--haru-ink-sub);
+  margin-bottom: 1.8rem;
+}
+
+.pf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.pf-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--haru-sage);
+  color: #faf9f5;
+  border: 1px solid var(--haru-sage);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pf-action-btn:hover {
+  transform: translateY(-1px);
+  background: var(--haru-sage-deep);
+}
+
+.pf-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.7rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--haru-border);
+  font-size: 0.85rem;
+  color: var(--haru-ink-sub);
+}
+
+.pf-meta-strip strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--haru-sage);
+  margin-right: 0.45rem;
+  font-weight: 600;
+}
+
+/* ── Chapters ───────────────────────────────────── */
+.pf-chapters {
+  padding: 2rem 0 4.5rem;
+}
+
+.pf-chapters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.pf-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.28fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.pf-chapter.reverse .pf-chapter-text {
+  order: 2;
+}
+
+.pf-chapter.reverse .pf-figure {
+  order: 1;
+}
+
+.pf-chapter-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--haru-sage);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.pf-chapter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--haru-ink);
+  margin-bottom: 1.05rem;
+}
+
+.pf-chapter-body {
+  font-size: 0.94rem;
+  line-height: 1.95;
+  color: var(--haru-ink-sub);
+}
+
+/* ── Figures & Screenshots ──────────────────────── */
+.pf-figure {
+  margin: 0;
+  cursor: pointer;
+}
+
+.pf-img-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--haru-border-strong);
+  background: var(--haru-surface);
+  box-shadow: 0 14px 34px rgba(36, 43, 39, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.pf-figure:hover .pf-img-frame {
+  transform: translateY(-4px);
+  border-color: var(--haru-sage);
+  box-shadow: 0 20px 44px rgba(36, 43, 39, 0.13);
+}
+
+.pf-img-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pf-figure.portrait .pf-img-frame {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.pf-zoom-hint {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(38, 59, 50, 0.88);
+  color: #faf9f5;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.pf-figure:hover .pf-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pf-caption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--haru-ink-muted);
+  text-align: center;
+}
+
+/* ── Pair Section (Mobile + Init) ───────────────── */
+.pf-pair-section {
+  padding: 3.5rem 0 4.5rem;
+  border-top: 1px solid var(--haru-border);
+}
+
+.pf-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.pf-pair-card {
+  background: var(--haru-surface);
+  border: 1px solid var(--haru-border);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 8px 24px rgba(36, 43, 39, 0.04);
+}
+
+.pf-pair-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--haru-ink);
+  margin-bottom: 0.7rem;
+}
+
+.pf-pair-body {
+  font-size: 0.9rem;
+  line-height: 1.88;
+  color: var(--haru-ink-sub);
+}
+
+/* ── Making Notes (Trials & Reflections) ────────── */
+.pf-notes-section {
+  padding: 4.5rem 0 4rem;
+  border-top: 1px solid var(--haru-border);
+}
+
+.pf-notes-header {
+  max-width: 740px;
+  margin-bottom: 2.5rem;
+}
+
+.pf-notes-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--haru-ink);
+  margin-bottom: 0.95rem;
+}
+
+.pf-notes-sub {
+  font-size: 0.94rem;
+  line-height: 1.9;
+  color: var(--haru-ink-sub);
+}
+
+.pf-notes-sub strong {
+  color: var(--haru-sage-deep);
+  font-weight: 700;
+}
+
+.pf-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pf-note-card {
+  background: var(--haru-surface);
+  border: 1px solid var(--haru-border);
+  border-radius: 18px;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: 0 6px 20px rgba(36, 43, 39, 0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pf-note-card:hover {
+  border-color: var(--haru-sage);
+  transform: translateY(-2px);
+}
+
+.pf-note-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--haru-sage);
+  font-weight: 600;
+}
+
+.pf-note-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--haru-ink);
+}
+
+.pf-note-block {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--haru-ink-sub);
+}
+
+.pf-note-block.resolved {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--haru-border);
+}
+
+.pf-note-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--haru-surface-soft);
+  color: var(--haru-ink-sub);
+  margin-bottom: 0.45rem;
+}
+
+.pf-note-block.resolved .pf-note-label {
+  background: var(--haru-sage-soft);
+  color: var(--haru-sage-deep);
+  font-weight: 600;
+}
+
+/* ── Quiet Architecture Footnote ────────────────── */
+.pf-craft-note {
+  padding: 1rem 0 5rem;
+}
+
+.pf-craft-box {
+  background: var(--haru-sage);
+  color: #f4f2ec;
+  border-radius: 20px;
+  padding: 2.4rem;
+  box-shadow: 0 14px 36px rgba(38, 59, 50, 0.16);
+}
+
+.pf-craft-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: #d6c3aa;
+  margin-bottom: 0.7rem;
+}
+
+.pf-craft-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #faf9f5;
+  margin-bottom: 0.9rem;
+}
+
+.pf-craft-desc {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: rgba(244, 242, 236, 0.86);
+  max-width: 780px;
+  margin-bottom: 1.5rem;
+}
+
+.pf-craft-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pf-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(250, 249, 245, 0.12);
+  border: 1px solid rgba(250, 249, 245, 0.22);
+  color: #faf9f5;
+}
+
+/* ── Footer ─────────────────────────────────────── */
+.pf-footer {
+  border-top: 1px solid var(--haru-border);
+  padding: 2rem 0;
+}
+
+.pf-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--haru-ink-muted);
+}
+
+.pf-footer-close {
+  background: transparent;
+  border: 1px solid var(--haru-border-strong);
+  color: var(--haru-ink-sub);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pf-footer-close:hover {
+  background: var(--haru-sage);
+  color: #faf9f5;
+  border-color: var(--haru-sage);
+}
+
+/* ── Lightbox ───────────────────────────────────── */
+.pf-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(26, 33, 29, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pf-lightbox-box {
+  position: relative;
+  max-width: min(1100px, 94vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.pf-lightbox-close {
+  position: absolute;
+  top: -2.4rem;
+  right: 0;
+  background: #faf9f5;
+  color: var(--haru-ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.pf-lightbox-img {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.pf-lightbox-caption {
+  font-size: 0.84rem;
+  color: #f3f1ea;
+  text-align: center;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .pf-chapter,
+  .pf-pair-grid,
+  .pf-notes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .pf-chapter.reverse .pf-chapter-text,
+  .pf-chapter.reverse .pf-figure {
+    order: initial;
+  }
+
+  .pf-quick-links,
+  .pf-brand-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pf-hero {
+    padding: 4rem 0 3rem;
+  }
+  .pf-chapters-stack {
+    gap: 3.5rem;
+  }
+  .pf-pair-card,
+  .pf-craft-box {
+    padding: 1.4rem;
+  }
+}
+
+
+@media (min-width: 901px) {
+  .pf-notes-header + .pf-notes-grid > :first-child { grid-column: 1 / -1; }
+}
+
+.pf-origin, .pf-runtime {
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--haru-ink-sub);
+  line-height: 1.9;
+}
+.pf-origin { margin-top: 2rem; border-top: 1px solid var(--haru-border-strong); padding-top: 1.6rem; max-width: 48rem; }
+.pf-runtime { margin-bottom: 3rem; }
+.pf-origin h2, .pf-runtime h2 { font: 600 clamp(1.2rem, 2.4vw, 1.65rem)/1.5 var(--font-serif); color: var(--haru-sage-deep); }
+.pf-origin p, .pf-runtime p { font-size: .94rem; margin: .8rem 0; max-width: 52rem; }
+.pf-origin small { font-size: .76rem; }
+.pf-runtime dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.6rem 0; gap: 1rem; }
+.pf-runtime dl div { background: var(--haru-sage-soft); padding: 1.2rem; border-radius: 12px; }
+.pf-runtime dt { font-size: .8rem; }
+.pf-runtime dd { font: 600 1.45rem/1.7 var(--font-serif); color: var(--haru-sage-deep); }
+@media (max-width: 760px) {
+  .pf-runtime dl { grid-template-columns: 1fr; gap: .6rem; }
+  .pf-runtime dl div { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .pf-runtime dd { font-size: 1.05rem; white-space: nowrap; }
+}

@@ -1,323 +1,92 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useInView } from '../hooks/useInView'
-import PdfModal from './PdfModal'
-import YoutubeModal from './YoutubeModal'
-import ProjectModal from './ProjectModal'
+import { SCENT_WORLDS } from '../utils/scentTheme'
+import PlayPreview from './PlayPreview'
+import { PROJECT_PAGES } from '../data/projectPages'
+import { dispatchScentMood } from '../utils/scentEvents'
 import './Projects.css'
+
+const PROJECT_MOODS = {
+  9: { tintA: [0.4,0.8,0.59], tintB: [0.82,0.74,0.57] }, // ProjectF (Warm Incense & Amber)
+  1: { tintA: [0.86,0.35,0.22], tintB: [0.58, 0.44, 0.30] }, // Knight Ascendant 2
+  2: { tintA: [0.35,0.55,0.96], tintB: [0.62, 0.48, 0.34] }, // Dice Knight
+  3: { tintA: [0.39,0.72,0.78], tintB: [0.80, 0.65, 0.48] }, // Non-Euclidean
+  4: { tintA: [0.56, 0.62, 0.52], tintB: [0.76, 0.61, 0.44] }, // Procedural Gen
+  5: { tintA: [0.79,0.47,0.85], tintB: [0.78, 0.64, 0.48] }, // CrystalMatch
+  6: { tintA: [0.58, 0.58, 0.62], tintB: [0.72, 0.58, 0.44] }, // HollowKnight
+  8: { tintA: [0.72, 0.54, 0.40], tintB: [0.64, 0.48, 0.36] }, // Rhythm Thief
+}
 
 const BASE = import.meta.env.BASE_URL
 
-const projects = [
-  {
-    id: 1,
-    title: 'Knight Ascendant 2',
-    desc: '온라인 멀티플레이어를 지원하는 장비 수집형 소울라이크 RPG. Photon 기반 실시간 멀티와 Node.js 서버로 랜덤 가챠 시스템(드롭 기록 관리), 소울라이크 재화 시스템, 장비 및 스탯 강화를 구현했습니다.',
-    tags: ['Unity', 'C#', 'Soulslike', 'Photon', 'Node.js'],
-    period: '2025.04.07 ~ 2025.08.22 (20주)',
-    team: '1인',
-    engine: 'Unity 6000.0.49f1',
-    pdf: `${BASE}portfolio1_knight_ascendant2.pdf`,
-    github: 'https://github.com/Nerbe72/ProjectA2',
-    youtube: 'https://youtu.be/uc4My2V9fzc',
-    images: [
-      `${BASE}images/proj1_knight_ascendant2_p0_0.jpeg`,
-      `${BASE}images/proj1_knight_ascendant2_p1_0.jpeg`,
-      `${BASE}images/proj1_knight_ascendant2_p1_2.png`,
-    ],
+const haru = {
+  slug: 'projectf',
+  title: 'ProjectF — 하루',
+  meta: [{ value: '2026.12 ~ 현재' }],
+  links: {
+    github: 'https://github.com/Nerbe72/haru-daily-ai',
   },
-  {
-    id: 2,
-    title: 'Dice Knight',
-    desc: '주사위 굴림을 중심으로 한 독특한 플레이 방식의 턴제 게임. 매 턴 주사위 결과에 따라 행동이 결정되며, 단순한 규칙 속에서 깊은 전략적 판단을 요구합니다.',
-    tags: ['Unity', 'C#', 'Turn-based', 'Dice'],
-    period: '2024.06.08 ~ 2024.06.30 (4주)',
-    team: '1인',
-    engine: 'Unity 2022.03.20f1',
-    pdf: `${BASE}portfolio2_dice_knight.pdf`,
-    github: 'https://github.com/Nerbe72/Dice-Knight',
-    youtube: 'https://youtu.be/uuUOsFvdeG0',
-    images: [
-      `${BASE}images/proj2_dice_knight_p0_0.jpeg`,
-      `${BASE}images/proj2_dice_knight_p1_0.png`,
-      `${BASE}images/proj2_dice_knight_p5_0.jpeg`,
-    ],
+  card: {
+    mood: 9,
+    summary: '하루는 우리와 같은 시간대를 살아가며 자신만의 일상을 보내는 로컬 AI 친구입니다. 때로는 먼저 연락을 건네고, 약속을 잡거나, 지나간 기억을 떠올리기도 합니다.',
+    tags: ['TypeScript', 'Node.js', 'SQLite', 'Local LLM', 'PWA'],
+    thumbnail: BASE + 'images/projectf_daily.jpg',
   },
-  {
-    id: 3,
-    title: '비유클리드 통로와 메시 제어 [기술 데모]',
-    desc: '비유클리드 공간 개념을 Unity에서 구현한 기술 데모. 메시를 동적으로 제어하여 물리적으로 불가능한 공간 구조—들어가면 나오는 위치가 달라지는 통로—를 표현합니다.',
-    tags: ['Unity', 'C#', 'Tech Demo', 'Mesh', 'Shader'],
-    period: '2025.01.10 ~ 2025.01.12 (1주)',
-    team: '1인',
-    engine: 'Unity 6000.0.35f1',
-    pdf: `${BASE}portfolio3_non_euclidean.pdf`,
-    github: 'https://github.com/Nerbe72/PMGIn6',
-    youtube: 'https://youtu.be/dJacFIJ56L8',
-    images: [
-      `${BASE}images/proj3_non_euclidean_2.jpeg`,
-      `${BASE}images/proj3_non_euclidean_3.jpeg`,
-    ],
-  },
-  {
-    id: 4,
-    title: '절차적 생성',
-    desc: '알고리즘을 활용하여 맵, 던전, 지형 등을 절차적으로 자동 생성하는 시스템 구현 연구. BSP 트리를 이용한 던전 생성과 함께 A* 경로탐색 알고리즘도 직접 구현했습니다.',
-    tags: ['Unity', 'C#', 'Procedural Gen', 'A*'],
-    period: '2025.01.15 ~ 2025.01.25 (2주)',
-    team: '1인',
-    engine: 'Unity 6000.0.35f1',
-    pdf: `${BASE}portfolio4_procedural.pdf`,
-    github: 'https://github.com/Nerbe72/PMGIn6',
-    youtube: 'https://youtu.be/vfgI2ySxaag',
-    images: [
-      `${BASE}images/proj4_procedural_0.jpeg`,
-      `${BASE}images/proj4_procedural_1.jpeg`,
-      `${BASE}images/proj4_procedural_3.jpeg`,
-    ],
-  },
-  {
-    id: 5,
-    title: 'CrystalMatch',
-    desc: '크리스탈을 매칭하는 퍼즐 게임으로, 독창적인 콤보 시스템과 시각 효과를 갖추고 있습니다.',
-    tags: ['Unity', 'C#', 'Puzzle'],
-    period: '2023.08 ~ 2023.08 (2주)',
-    team: '1인',
-    engine: 'Unity 2021.03.29f1',
-    pdf: `${BASE}portfolio5_crystal_match.pdf`,
-    github: 'https://github.com/Nerbe72/3MatchCrystal',
-    youtube: 'https://youtu.be/BJo1K0iIpVs',
-    images: [
-      `${BASE}images/proj5_crystal_match_p0_0.png`,
-      `${BASE}images/proj5_crystal_match_p1_0.png`,
-    ],
-  },
-  {
-    id: 6,
-    title: 'HollowKnight 모작',
-    desc: 'HollowKnight를 모작한 메트로배니아 스타일 게임. 원작의 전투 시스템, 이동 메커닉, 레벨 구조를 분석하고 Unity로 직접 재현했습니다.',
-    tags: ['Unity', 'C#', 'Metroidvania', 'Imitation'],
-    period: '2023.05 ~ 2023.06 (5주)',
-    team: '1인',
-    engine: 'Unity 2021.03.25f1',
-    pdf: `${BASE}portfolio6_hollow_knight.pdf`,
-    github: 'https://github.com/Nerbe72/HollowKnight-Imitation',
-    youtube: 'https://youtu.be/_ruD2k1Hg1Y',
-    images: [
-      `${BASE}images/proj6_hollow_knight_p0_0.jpeg`,
-      `${BASE}images/proj6_hollow_knight_p1_0.png`,
-      `${BASE}images/proj6_hollow_knight_p1_1.png`,
-    ],
-  },
-  {
-    id: 7,
-    title: 'Toritos (가명)',
-    desc: '다양한 모양의 오브젝트를 회전시키며 아래로 내려가는 2D 하드코어 게임. Getting Over It처럼 불편하고 괴랄한 조작감이 핵심이며, 장난스러운 스토리가 포함됩니다. 스팀 출시를 목표로 현재 개발 중입니다.',
-    tags: ['Unity', 'C#', '2D', 'Hardcore', 'Steam', 'WIP'],
-    period: '현재 진행 중',
-    team: '2인 (아트 1, 개발 1)',
-    engine: 'Unity',
-    pdf: null,
-    github: null,
-    youtube: null,
-    wip: true,
-    images: [
-      `${BASE}images/toritos_placeholder.png`,
-    ],
-  },
-  {
-    id: 8,
-    title: '리듬괴도 R : 황제 나폴레옹의 유산 (한글 패치)',
-    desc: '닌텐도 3DS 리듬 어드벤처 게임 "리듬괴도 R : 황제 나폴레옹의 유산"의 비공식 유저 한글 패치 제작 프로젝트입니다. 1만 자 이상의 텍스트 및 UI 이미지 번역을 전담했습니다.',
-    detailedDesc: '닌텐도 3DS 리듬 어드벤처 게임 "리듬괴도 R : 황제 나폴레옹의 유산"의 비공식 유저 한글 패치 제작 프로젝트입니다. 총 1만 자 이상의 일본어 텍스트 번역과 UI 이미지 번역을 전담했습니다.\n번역기를 보조 도구로 활용하되 고유 명사나 지역명 등은 직접 자료를 검색하며 검증했고, 캐릭터별 대사 뉘앙스의 일관성을 살리기 위해 직접 게임을 플레이하며 한 문장씩 세밀하게 번역을 다듬었습니다. 또한 제작 과정에서 주변 지인들의 피드백과 조언을 적극 수용하여 번역의 자연스러움과 완성도를 높였습니다.',
-    tags: ['Translation', 'Localization', 'Fan Patch', 'Nintendo 3DS'],
-    period: '2021.01 배포',
-    team: '1인 (번역)',
-    engine: 'N/A',
-    pdf: null,
-    blog: 'https://blog.naver.com/nerb0702/222208757481', // 네이버 블로그 링크
-    youtube: null,
-    topAlignThumb: true,
-    containModalImg: true,
-    images: [
-      `${BASE}images/proj8_rhythm_thief.png`,
-      `${BASE}images/proj8_rhythm_thief_2.png`,
-      `${BASE}images/proj8_rhythm_thief_3.png`,
-      `${BASE}images/proj8_rhythm_thief_4.png`,
-    ],
-  },
-]
+}
 
-export default function Projects() {
-  const [ref, inView] = useInView(0.05)
-  const [selected, setSelected] = useState(null)    // 상세 모달용
-  const [pdfProject, setPdfProject] = useState(null) // PDF 모달용
-  const [ytProject,  setYtProject]  = useState(null) // YouTube 모달용
-
-  const openProject = (p) => setSelected(p)
-  const closeProject = () => setSelected(null)
-
-  const openPdf = () => {
-    const p = selected
-    closeProject()
-    setTimeout(() => setPdfProject(p), 120)
-  }
-  const openYt = () => {
-    const p = selected
-    closeProject()
-    setTimeout(() => setYtProject(p), 120)
-  }
-
+function ProjectCard({ project, number }) {
+  const { slug, title, meta, links, card } = project
+  const mood = PROJECT_MOODS[card.mood]
+  const preview = () => dispatchScentMood(mood.tintA, mood.tintB)
+  const restore = () => dispatchScentMood()
   return (
-    <section id="projects" className="projects">
-      <div className="container" ref={ref}>
-        <motion.p
-          className="section-label"
-          initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          Projects
-        </motion.p>
-        <motion.h2
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.1, duration: 0.5 }}
-        >
-          개발 프로젝트
-        </motion.h2>
-
-        <div className="projects-grid">
-          {projects.filter(p => !p.tags.includes('Translation')).map((p, i) => (
-            <motion.div
-              key={p.id}
-              className={`project-card${p.wip ? ' wip' : ''}`}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.07 + 0.2, duration: 0.5 }}
-              onClick={() => openProject(p)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={e => e.key === 'Enter' && openProject(p)}
-              aria-label={`${p.title} 자세히 보기`}
-            >
-              {p.images && p.images[0] && (
-                <div className={`card-thumb${p.topAlignThumb ? ' top-align' : ''}`}>
-                  <img src={p.images[0]} alt={p.title} />
-                  <div className="card-thumb-overlay">
-                    <span className="card-open-hint">클릭하여 자세히 보기</span>
-                  </div>
-                </div>
-              )}
-              <div className="card-body">
-                <div className="project-tags">
-                  {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
-                </div>
-                <h3 className="project-title">{p.title}</h3>
-                <p className="project-desc">{p.desc}</p>
-                <div className="card-links" onClick={e => e.stopPropagation()}>
-                  {p.wip && <span className="wip-badge">개발 중</span>}
-                  {p.youtube && (
-                    <a href={p.youtube} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="YouTube">
-                      <YoutubeIconSmall />
-                    </a>
-                  )}
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="GitHub">
-                      <GitHubIconSmall />
-                    </a>
-                  )}
-                  {p.blog && (
-                    <a href={p.blog} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="Naver Blog">
-                      <BlogIconSmall />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+    <article
+      className="project-card"
+      style={{'--work': ['','#ef8059','#89acff','#a196ed','#aacb8b','#d495de','#83bcd9','','#ee9b85','#b4dfbb'][card.mood]}}
+      onMouseEnter={preview}
+      onMouseLeave={restore}
+      onFocus={preview}
+      onBlur={restore}
+    >
+      <div className={'card-thumb' + (project === haru || links.blog ? ' top-align' : '')}>
+        <PlayPreview card={card} />
+      </div>
+      <div className="card-body">
+        <p className="card-meta"><b>0{number}</b>{meta[0].value} · {links.blog ? meta.find(item => item.label === '담당 역할')?.value : project === haru ? '1인 개발 중' : '1인 개발'}</p>
+        <h3 className="project-title">
+          <a className="card-detail" href={BASE + '?project=' + slug} target="_blank" rel="noopener" referrerPolicy="same-origin">
+            {title} <span aria-hidden="true">↗</span><span className="sr-only"> (새 탭)</span>
+          </a>
+        </h3>
+        <p className="project-desc">{card.summary}</p>
+        <div className="project-tags">
+          {card.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
         </div>
-
-        <motion.h2
-          className="section-title"
-          style={{ marginTop: '5rem' }}
-          initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2, duration: 0.5 }}
-        >
-          번역 프로젝트
-        </motion.h2>
-
-        <div className="projects-grid">
-          {projects.filter(p => p.tags.includes('Translation')).map((p, i) => (
-            <motion.div
-              key={p.id}
-              className={`project-card${p.wip ? ' wip' : ''}`}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.07 + 0.2, duration: 0.5 }}
-              onClick={() => openProject(p)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={e => e.key === 'Enter' && openProject(p)}
-              aria-label={`${p.title} 자세히 보기`}
-            >
-              {p.images && p.images[0] && (
-                <div className={`card-thumb${p.topAlignThumb ? ' top-align' : ''}`}>
-                  <img src={p.images[0]} alt={p.title} />
-                  <div className="card-thumb-overlay">
-                    <span className="card-open-hint">클릭하여 자세히 보기</span>
-                  </div>
-                </div>
-              )}
-              <div className="card-body">
-                <div className="project-tags">
-                  {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
-                </div>
-                <h3 className="project-title">{p.title}</h3>
-                <p className="project-desc">{p.desc}</p>
-                <div className="card-links" onClick={e => e.stopPropagation()}>
-                  {p.wip && <span className="wip-badge">개발 중</span>}
-                  {p.youtube && (
-                    <a href={p.youtube} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="YouTube">
-                      <YoutubeIconSmall />
-                    </a>
-                  )}
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="GitHub">
-                      <GitHubIconSmall />
-                    </a>
-                  )}
-                  {p.blog && (
-                    <a href={p.blog} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="Naver Blog">
-                      <BlogIconSmall />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+        <div className="card-links">
+          <span className="card-hint">자세히 보기 ↗</span>
+          {links.youtube && <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="card-link" aria-label={title + ' YouTube'}><YoutubeIconSmall /></a>}
+          {links.github && <a href={links.github} target="_blank" rel="noopener noreferrer" className="card-link" aria-label={title + ' GitHub'}><GitHubIconSmall /></a>}
+          {links.blog && <a href={links.blog} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="한글 패치 배포 글"><BlogIconSmall /></a>}
         </div>
       </div>
+    </article>
+  )
+}
 
-      {/* 프로젝트 상세 모달 */}
-      <AnimatePresence>
-        {selected && (
-          <ProjectModal
-            project={selected}
-            onClose={closeProject}
-            onPdf={openPdf}
-            onYoutube={openYt}
-          />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {pdfProject && (
-          <PdfModal pdf={pdfProject.pdf} title={pdfProject.title} onClose={() => setPdfProject(null)} />
-        )}
-        {ytProject && ytProject.youtube && (
-          <YoutubeModal url={ytProject.youtube} title={ytProject.title} onClose={() => setYtProject(null)} />
-        )}
-      </AnimatePresence>
+export default function Projects() {
+  return (
+    <section id="projects" className="projects">
+      <div className="container">
+        <p className="section-label">Projects</p>
+        <h2 className="section-title">프로젝트</h2>
+        <div className="projects-grid">
+          {SCENT_WORLDS.filter(w => w.slug !== 'rhythm-thief').map(({slug}, i) => (
+            <ProjectCard key={slug} number={i+1} project={slug===haru.slug ? haru : PROJECT_PAGES[slug]} />
+          ))}
+        </div>
+        <h2 className="section-title project-category">번역 프로젝트</h2>
+        <div className="projects-grid">
+          <ProjectCard number={SCENT_WORLDS.length} project={PROJECT_PAGES['rhythm-thief']} />
+        </div>
+      </div>
     </section>
   )
 }
