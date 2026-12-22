@@ -1,4 +1,4 @@
-import { dispatchScentBlend } from './scentEvents'
+import { dispatchScentBlend } from './scentEvents.js'
 
 export const SCENT_STORAGE_KEY = 'portfolio_scent_blend_v1'
 

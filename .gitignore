@@ -12,6 +12,9 @@ dist
 dist-ssr
 /artifacts/
 *.local
+.dev.vars
+.wrangler/
+visits/wrangler.toml
 
 # Editor directories and files
 .vscode/*

@@ -112,6 +112,9 @@ export default function Footer({scentValues,onChange,previous,onSelect}) {
 
       <p className="afterword">게임이 끝난 뒤에도, 그 세계의 잔향이 남도록.</p>
       <p className="footer-credit">Created by AI, Designed by 이호진</p>
+      {import.meta.env.PROD && import.meta.env.VITE_VISIT_ENDPOINT && (
+        <p className="footer-credit">방문 통계를 위해 방문 일시, 화면을 열어 둔 시간, 프로젝트별 열람 횟수를 기록합니다.</p>
+      )}
 
       {createPortal(<AnimatePresence>
         {mixerOpen && (
